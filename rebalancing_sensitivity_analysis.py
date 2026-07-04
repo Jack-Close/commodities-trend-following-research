@@ -1,11 +1,12 @@
-import pandas as pd, numpy as np, warnings
+import pandas as pd, numpy as np, warnings, glob
 warnings.filterwarnings('ignore')
 
 returns    = pd.read_csv('returns_clean.csv', index_col=0, parse_dates=True)
 TRAIN_END='2019-12-31'; TEST_START='2020-01-01'; ANN=252
 FAST=63; SLOW=126; DON=20; VOL_W=60; TV=0.15; ML=2.0; SPX_VOL_W=21; COST=0.0025
 
-aux = pd.read_excel('DataTables Updated thru 15May25.xlsx',
+aux_file = sorted(glob.glob('DataTables Updated thru *.xlsx'))[-1]
+aux = pd.read_excel(aux_file,
                     sheet_name='EQUITY INDICES', index_col=0, parse_dates=True)
 spx_ret = np.log(aux['SPX INDEX'].dropna() / aux['SPX INDEX'].dropna().shift(1)).dropna()
 
