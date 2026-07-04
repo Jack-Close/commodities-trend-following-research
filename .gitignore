@@ -1,0 +1,19 @@
+# Raw licensed source data (not redistributable)
+*.xlsx
+Back_Testing_Submission.zip
+
+# Coursework deliverable artifacts (excluded by default)
+reports/code_summary.pdf
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
